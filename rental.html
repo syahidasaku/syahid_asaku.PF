@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YZSA Crew PlayStation - Panel & Booking</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        #receiptArea,
+        #receiptArea * {
+          visibility: visible;
+        }
+        #receiptArea {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          padding: 20px;
+          background: white;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800 font-sans">
+    <!-- NAVBAR -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center"
+      >
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-gamepad text-indigo-600 text-2xl"></i>
+          <span class="text-xl font-bold text-gray-900">YZSA Crew</span>
+        </div>
+        <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+          <a href="#katalog" class="hover:text-indigo-600">Katalog Unit PS</a>
+          <a href="#booking" class="hover:text-indigo-600">Form Sewa</a>
+        </div>
+        <div>
+          <button
+            id="adminNavBtn"
+            onclick="handleAdminNavClick()"
+            class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition"
+          >
+            Login Admin
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-7xl mx-auto px-4 py-8 space-y-12">
+      <!-- SECTION 1: KATALOG & FORM PENYEWAAN -->
+      <section id="katalog" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Kolom Kiri: Daftar Unit PlayStation -->
+        <div class="lg:col-span-2 space-y-6">
+          <div
+            class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-6 text-white shadow-md"
+          >
+            <h1 class="text-2xl font-bold mb-2">
+              Rental PlayStation Terlengkap & Tercepat
+            </h1>
+            <p class="text-blue-100 text-sm">
+              Mainkan game favoritmu sekarang! Pilih unit PS3, PS4, atau PS5,
+              tentukan waktu sewa, dan konfirmasi pembayaran dengan mudah.
+            </p>
+          </div>
+
+          <h2 class="text-xl font-bold text-gray-800">
+            Pilihan Unit PlayStation
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Unit 1 -->
+            <div
+              class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between"
+            >
+              <div>
+                <img
+                  src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=500&auto=format&fit=crop&q=60"
+                  alt="PS5"
+                  class="w-full h-32 object-cover rounded-lg mb-3"
+                />
+                <span
+                  class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold"
+                  >Tersedia</span
+                >
+                <h3 class="font-semibold text-gray-800 mt-1">
+                  PlayStation 5 (PS5)
+                </h3>
+                <p class="text-indigo-600 font-bold mt-1 text-sm">
+                  Rp 15.000 / Jam
+                </p>
+              </div>
+              <button
+                onclick="selectUnit('PlayStation 5 (PS5)', 15000)"
+                class="mt-4 w-full bg-indigo-50 text-indigo-600 py-2 rounded-lg text-xs font-bold hover:bg-indigo-600 hover:text-white transition"
+              >
+                Pilih Unit Ini
+              </button>
+            </div>
+
+            <!-- Unit 2 -->
+            <div
+              class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between"
+            >
+              <div>
+                <img
+                  src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500&auto=format&fit=crop&q=60"
+                  alt="PS4"
+                  class="w-full h-32 object-cover rounded-lg mb-3"
+                />
+                <span
+                  class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold"
+                  >Tersedia</span
+                >
+                <h3 class="font-semibold text-gray-800 mt-1">
+                  PlayStation 4 (PS4 Slim)
+                </h3>
+                <p class="text-indigo-600 font-bold mt-1 text-sm">
+                  Rp 10.000 / Jam
+                </p>
+              </div>
+              <button
+                onclick="selectUnit('PlayStation 4 (PS4 Slim)', 10000)"
+                class="mt-4 w-full bg-indigo-50 text-indigo-600 py-2 rounded-lg text-xs font-bold hover:bg-indigo-600 hover:text-white transition"
+              >
+                Pilih Unit Ini
+              </button>
+            </div>
+
+            <!-- Unit 3 -->
+            <div
+              class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between"
+            >
+              <div>
+                <img
+                  src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=500&auto=format&fit=crop&q=60"
+                  alt="PS3"
+                  class="w-full h-32 object-cover rounded-lg mb-3"
+                />
+                <span
+                  class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold"
+                  >Tersedia</span
+                >
+                <h3 class="font-semibold text-gray-800 mt-1">
+                  PlayStation 3 (PS3)
+                </h3>
+                <p class="text-indigo-600 font-bold mt-1 text-sm">
+                  Rp 6.000 / Jam
+                </p>
+              </div>
+              <button
+                onclick="selectUnit('PlayStation 3 (PS3)', 6000)"
+                class="mt-4 w-full bg-indigo-50 text-indigo-600 py-2 rounded-lg text-xs font-bold hover:bg-indigo-600 hover:text-white transition"
+              >
+                Pilih Unit Ini
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Form Penyewaan & Pembayaran Pelanggan -->
+        <div
+          id="booking"
+          class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-fit"
+        >
+          <h2 class="text-xl font-bold text-gray-800 mb-1">
+            Form Penyewaan PS
+          </h2>
+          <p class="text-xs text-gray-500 mb-4">
+            Isi data diri dan pilih metode pembayaran Anda.
+          </p>
+
+          <form id="rentalForm" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1"
+                >Nama Lengkap</label
+              >
+              <input
+                type="text"
+                id="rentName"
+                required
+                class="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                placeholder="Cth: Dimas Pratama"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1"
+                >Nomor WhatsApp</label
+              >
+              <input
+                type="text"
+                id="rentPhone"
+                required
+                class="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                placeholder="081234567890"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1"
+                >Unit Dipilih</label
+              >
+              <input
+                type="text"
+                id="rentUnit"
+                readonly
+                required
+                class="w-full px-3 py-2 border bg-gray-50 rounded-lg text-sm font-semibold text-indigo-600"
+                placeholder="Klik 'Pilih Unit Ini' di samping"
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1"
+                  >Durasi (Jam)</label
+                >
+                <input
+                  type="number"
+                  id="rentDuration"
+                  min="1"
+                  value="2"
+                  required
+                  class="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1"
+                  >Metode Pembayaran</label
+                >
+                <select
+                  id="rentPayment"
+                  class="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                >
+                  <option value="Transfer BCA">Transfer BCA</option>
+                  <option value="Transfer Mandiri">Transfer Mandiri</option>
+                  <option value="E-Wallet (GoPay/OVO/DANA)">
+                    E-Wallet (GoPay/OVO/DANA)
+                  </option>
+                  <option value="Bayar di Tempat (COD/Cash)">
+                    Bayar di Tempat (Cash)
+                  </option>
+                </select>
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-indigo-600 text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition mt-2"
+            >
+              Konfirmasi & Sewa Sekarang
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SECTION 2: STRUK / NOTA SEWA (Tampil setelah berhasil pesan) -->
+      <section
+        id="receiptSection"
+        class="hidden bg-white p-8 rounded-2xl shadow-md border border-gray-100 max-w-lg mx-auto space-y-6"
+      >
+        <div id="receiptArea" class="space-y-4 border p-6 rounded-xl bg-white">
+          <div class="text-center space-y-1">
+            <h2 class="text-xl font-bold text-gray-900">
+              YZSA Crew PlayStation
+            </h2>
+            <p class="text-xs text-gray-500">Nota Resmi Penyewaan Unit Game</p>
+            <hr class="my-2" />
+          </div>
+          <div class="text-xs space-y-1 text-gray-600">
+            <p><strong>ID Transaksi:</strong> <span id="receiptId">-</span></p>
+            <p>
+              <strong>Tanggal Sewa:</strong> <span id="receiptDate">-</span>
+            </p>
+            <p>
+              <strong>Pelanggan:</strong> <span id="receiptCustomer">-</span>
+            </p>
+            <p>
+              <strong>No. WhatsApp:</strong> <span id="receiptPhone">-</span>
+            </p>
+          </div>
+          <hr />
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span>Unit PS:</span>
+              <span id="receiptUnitName" class="font-semibold">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Durasi:</span>
+              <span id="receiptDuration">- Jam</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Metode Pembayaran:</span>
+              <span id="receiptPayment">-</span>
+            </div>
+          </div>
+          <hr />
+          <div class="flex justify-between font-bold text-sm">
+            <span>Total Biaya:</span>
+            <span id="receiptTotal" class="text-indigo-600">-</span>
+          </div>
+          <div class="text-center pt-4 text-xs text-gray-400">
+            <p>Terima kasih telah menyewa di YZSA Crew!</p>
+          </div>
+        </div>
+
+        <div class="flex space-x-3">
+          <button
+            onclick="window.print()"
+            class="w-full bg-green-600 text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-green-700 transition"
+          >
+            <i class="fa-solid fa-print mr-1"></i> Cetak Nota
+          </button>
+          <button
+            onclick="finishAndReset()"
+            class="w-full bg-gray-200 text-gray-700 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-300 transition"
+          >
+            Selesai / Sewa Lagi
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 3: ADMIN DASHBOARD -->
+      <section
+        id="adminSection"
+        class="hidden bg-white rounded-2xl shadow-sm border border-gray-100 p-6"
+      >
+        <div
+          class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-4 border-b gap-4"
+        >
+          <div>
+            <h2 class="text-2xl font-bold text-gray-900">
+              <i class="fa-solid fa-bell text-indigo-600 mr-2"></i>Notifikasi &
+              Kelola Penyewaan PS
+            </h2>
+            <p class="text-sm text-gray-500">
+              Daftar pelanggan yang masuk beserta status pembayaran mereka
+              secara real-time.
+            </p>
+          </div>
+          <div class="flex items-center space-x-3">
+            <div
+              class="bg-indigo-50 px-4 py-2 rounded-xl text-indigo-700 text-sm font-semibold flex items-center space-x-2"
+            >
+              <span>Total Pesanan Masuk:</span>
+              <span
+                id="totalOrders"
+                class="bg-indigo-600 text-white px-2.5 py-0.5 rounded-full text-xs"
+                >0</span
+              >
+            </div>
+            <button
+              onclick="adminLogout()"
+              class="bg-red-50 text-red-600 hover:bg-red-100 px-3 py-2 rounded-xl text-sm font-semibold transition flex items-center space-x-1"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i
+              ><span>Logout Admin</span>
+            </button>
+          </div>
+        </div>
+        <!-- Tabel Data Penyewaan -->
+        <div class="overflow-x-auto mt-6">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr
+                class="border-b text-xs font-bold text-gray-500 uppercase tracking-wider bg-gray-50"
+              >
+                <th class="py-3 px-4">Nama Pelanggan</th>
+                <th class="py-3 px-4">No WhatsApp</th>
+                <th class="py-3 px-4">Unit PS & Durasi</th>
+                <th class="py-3 px-4">Metode Pembayaran</th>
+                <th class="py-3 px-4">Total Biaya</th>
+                <th class="py-3 px-4 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="orderTableBody" class="divide-y text-sm text-gray-700">
+              <!-- Dimuat via JavaScript localStorage -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL LOGIN ADMIN -->
+    <div
+      id="adminModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden justify-center items-center z-50 px-4"
+    >
+      <div class="bg-white max-w-md w-full p-6 rounded-2xl shadow-lg relative">
+        <button
+          onclick="closeAdminModal()"
+          class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <div class="text-center mb-6">
+          <div
+            class="inline-block p-3 bg-indigo-50 text-indigo-600 rounded-full text-2xl mb-2"
+          >
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-900">Login Admin Rental</h2>
+          <p class="text-xs text-gray-500 mt-1">
+            Masukkan kredensial admin untuk memantau pesanan masuk.
+          </p>
+        </div>
+        <form id="adminLoginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1"
+              >Username Admin</label
+            >
+            <input
+              type="text"
+              id="adminUser"
+              required
+              class="w-full px-3 py-2 border rounded-lg text-sm bg-gray-50"
+              placeholder="admin"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1"
+              >Password Admin</label
+            >
+            <input
+              type="password"
+              id="adminPass"
+              required
+              class="w-full px-3 py-2 border rounded-lg text-sm bg-gray-50"
+              placeholder="••••••••"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-gray-900 text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-800 transition"
+          >
+            Masuk Admin Panel
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT GABUNGAN -->
+    <script>
+      let selectedUnitData = {
+        name: "PlayStation 5 (PS5)",
+        pricePerHour: 15000,
+      };
+      let isAdminLoggedIn = false; // Status session admin
+
+      function scrollToId(id) {
+        document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+      }
+
+      function selectUnit(unitName, price) {
+        selectedUnitData = { name: unitName, pricePerHour: price };
+        document.getElementById("rentUnit").value = unitName;
+        alert(
+          `Unit "${unitName}" berhasil dipilih! Silakan lengkapi durasi dan metode pembayaran di form.`,
+        );
+        scrollToId("booking");
+      }
+
+      document.getElementById("rentUnit").value = selectedUnitData.name;
+
+      // Ambil data dari LocalStorage
+      function getRentals() {
+        let rentals = localStorage.getItem("yzsa_rentals");
+        return rentals ? JSON.parse(rentals) : [];
+      }
+
+      function saveRentals(rentals) {
+        localStorage.setItem("yzsa_rentals", JSON.stringify(rentals));
+      }
+
+      function renderOrders() {
+        const rentals = getRentals();
+        const orderTableBody = document.getElementById("orderTableBody");
+        document.getElementById("totalOrders").textContent = rentals.length;
+
+        if (rentals.length === 0) {
+          orderTableBody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-gray-400">Belum ada data pesanan rental.</td></tr>`;
+          return;
+        }
+
+        let html = "";
+        rentals.forEach((r, index) => {
+          const initialChar = r.customer_name.charAt(0).toUpperCase();
+          let payBadgeClass = "bg-gray-100 text-gray-700";
+          if (
+            r.payment_method.includes("BCA") ||
+            r.payment_method.includes("Mandiri")
+          )
+            payBadgeClass = "bg-blue-50 text-blue-700";
+          else if (r.payment_method.includes("E-Wallet"))
+            payBadgeClass = "bg-purple-50 text-purple-700";
+          else if (r.payment_method.includes("Bayar"))
+            payBadgeClass = "bg-yellow-50 text-yellow-700";
+
+          html += `
+                    <tr>
+                        <td class="py-3 px-4 font-medium flex items-center space-x-2">
+                            <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xs">${initialChar}</div>
+                            <span>${r.customer_name}</span>
+                        </td>
+                        <td class="py-3 px-4 text-gray-500">${r.customer_phone}</td>
+                        <td class="py-3 px-4">${r.unit_name}<br><span class="text-xs text-gray-400">${r.duration} Jam</span></td>
+                        <td class="py-3 px-4"><span class="${payBadgeClass} px-2 py-1 rounded text-xs font-semibold">${r.payment_method}</span></td>
+                        <td class="py-3 px-4 font-bold text-indigo-600">Rp ${r.total_price.toLocaleString("id-ID")}</td>
+                        <td class="py-3 px-4 text-center">
+                            <button onclick="deleteOrder(${index})" class="text-red-500 hover:text-red-700 text-xs font-medium"><i class="fa-solid fa-trash"></i> Hapus</button>
+                        </td>
+                    </tr>
+                `;
+        });
+        orderTableBody.innerHTML = html;
+      }
+
+      // Form Penyewaan Submit
+      const rentalForm = document.getElementById("rentalForm");
+      rentalForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("rentName").value;
+        const phone = document.getElementById("rentPhone").value;
+        const unit = document.getElementById("rentUnit").value;
+        const duration = parseInt(
+          document.getElementById("rentDuration").value,
+        );
+        const payment = document.getElementById("rentPayment").value;
+        const totalPrice = duration * selectedUnitData.pricePerHour;
+
+        const now = new Date();
+        const timeString =
+          now.toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          }) +
+          ", " +
+          now.toLocaleTimeString("id-ID", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+
+        const orderData = {
+          id: Date.now(),
+          customer_name: name,
+          customer_phone: phone,
+          unit_name: unit,
+          duration: duration,
+          payment_method: payment,
+          total_price: totalPrice,
+          rental_date: timeString,
+        };
+
+        let rentals = getRentals();
+        rentals.unshift(orderData);
+        saveRentals(rentals);
+
+        alert("Penyewaan Berhasil Disimpan!");
+        showReceipt(orderData.id, orderData);
+        if (isAdminLoggedIn) {
+          renderOrders();
+        }
+      });
+
+      function showReceipt(orderId, data) {
+        document.getElementById("katalog").classList.add("hidden");
+        document.getElementById("receiptSection").classList.remove("hidden");
+        scrollToId("receiptSection");
+
+        document.getElementById("receiptId").textContent = "#" + orderId;
+        document.getElementById("receiptDate").textContent = data.rental_date;
+        document.getElementById("receiptCustomer").textContent =
+          data.customer_name;
+        document.getElementById("receiptPhone").textContent =
+          data.customer_phone;
+        document.getElementById("receiptUnitName").textContent = data.unit_name;
+        document.getElementById("receiptDuration").textContent = data.duration;
+        document.getElementById("receiptPayment").textContent =
+          data.payment_method;
+        document.getElementById("receiptTotal").textContent =
+          `Rp ${data.total_price.toLocaleString("id-ID")}`;
+      }
+
+      // Tombol Selesai / Sewa Lagi (Kembali ke katalog tanpa reset login admin)
+      function finishAndReset() {
+        document.getElementById("receiptSection").classList.add("hidden");
+        document.getElementById("katalog").classList.remove("hidden");
+        rentalForm.reset();
+        document.getElementById("rentUnit").value = selectedUnitData.name;
+        scrollToId("katalog");
+      }
+
+      function deleteOrder(index) {
+        if (confirm("Apakah Anda yakin ingin menghapus data rental ini?")) {
+          let rentals = getRentals();
+          rentals.splice(index, 1);
+          saveRentals(rentals);
+          renderOrders();
+        }
+      }
+
+      // Modal Admin Control
+      const adminModal = document.getElementById("adminModal");
+      const adminSection = document.getElementById("adminSection");
+      const adminLoginForm = document.getElementById("adminLoginForm");
+      const adminNavBtn = document.getElementById("adminNavBtn");
+
+      function handleAdminNavClick() {
+        if (isAdminLoggedIn) {
+          // Jika sudah login, tombol navbar mengarahkan langsung ke panel admin
+          adminSection.classList.remove("hidden");
+          scrollToId("adminSection");
+          renderOrders();
+        } else {
+          // Jika belum, buka modal login
+          openAdminModal();
+        }
+      }
+
+      function openAdminModal() {
+        adminModal.classList.remove("hidden");
+        adminModal.classList.add("flex");
+      }
+
+      function closeAdminModal() {
+        adminModal.classList.add("hidden");
+        adminModal.classList.remove("flex");
+      }
+
+      adminLoginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const user = document.getElementById("adminUser").value;
+        const pass = document.getElementById("adminPass").value;
+
+        if (user === "yzsa" && pass === "25tf") {
+          isAdminLoggedIn = true;
+          adminNavBtn.textContent = "Login Admin";
+          closeAdminModal();
+          adminSection.classList.remove("hidden");
+          scrollToId("adminSection");
+          renderOrders();
+          alert("Login Admin Berhasil!");
+        } else {
+          alert("Username atau Password salah! Gunakan admin / admin");
+        }
+      });
+
+      function adminLogout() {
+        isAdminLoggedIn = false;
+        adminNavBtn.textContent = "Login Admin";
+        adminSection.classList.add("hidden");
+        adminLoginForm.reset();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
